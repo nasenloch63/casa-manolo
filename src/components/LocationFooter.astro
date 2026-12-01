@@ -1,0 +1,388 @@
+---
+const mapsUrl =
+  'https://www.google.com/maps/search/?api=1&query=Casa+Manolo+Segundo+Hinter+der+Kom%C3%B6die+13-15+34117+Kassel';
+---
+
+<section id="anfahrt" class="section section--elevated location">
+  <div class="container location__grid">
+    <div class="location__info" data-reveal>
+      <p class="eyebrow">Anfahrt &amp; Öffnungszeiten · Kassel-Mitte</p>
+      <h2 class="heading-lg location__title">Hinter der Komödie 13–15</h2>
+      <p class="lead location__lead">
+        Zentral gelegen zwischen <em>Friedrich-Ebert-Straße</em> und <em>Wilhelmshöher Allee</em> –
+        ruhig zurückversetzt direkt hinter der Komödie Kassel.
+      </p>
+
+      <div class="location__details">
+        <div class="location__block">
+          <h3>Adresse &amp; Kontakt</h3>
+          <p>Casa Manolo Segundo</p>
+          <p>Hinter der Komödie 13–15 · 34117 Kassel</p>
+          <p class="tabular-nums">
+            Telefon: <a href="tel:+4956128710531" id="location-phone-link">0561 / 28710531</a>
+          </p>
+        </div>
+
+        <div class="location__block">
+          <h3>Öffnungszeiten</h3>
+          <p><strong>Montag – Sonntag:</strong> 17:00 – 23:00 Uhr</p>
+          <p class="location__highlight">Kein Ruhetag · An allen 7 Abenden geöffnet</p>
+        </div>
+
+        <div class="location__block">
+          <h3>Parken &amp; Straßenbahn</h3>
+          <p>
+            Parkmöglichkeiten direkt vor der Tür in der Straße <em>Hinter der Komödie</em>.
+            Mit der Tram (um unsere Weine entspannt zu genießen): Haltestelle
+            <strong>Karthäuserstraße</strong> oder <strong>Weigelstraße</strong> (jeweils 3 Gehminuten).
+          </p>
+        </div>
+      </div>
+
+      <div class="location__actions">
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          id="open-google-maps-btn"
+          class="btn btn--primary"
+        >
+          Route in Google Maps planen
+        </a>
+        <button type="button" id="copy-address-btn" class="btn btn--outline-ivory">
+          Adresse kopieren
+        </button>
+      </div>
+    </div>
+
+    <!-- DSGVO-konforme architektonische Quartierskarte Kassel-Mitte -->
+    <div class="location__map-card" data-reveal data-reveal-delay="120">
+      <div class="map-visual" aria-label="Lageplan Casa Manolo Segundo im Kasseler Theaterviertel">
+        <svg viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-svg-title">
+          <title id="map-svg-title">Quartierskarte Hinter der Komödie 13–15, 34117 Kassel</title>
+          <rect width="560" height="440" fill="#171417"/>
+
+          <!-- Subtle city blocks -->
+          <rect x="34" y="42" width="210" height="112" rx="6" fill="#201C21" stroke="#2D282E"/>
+          <rect x="278" y="42" width="248" height="112" rx="6" fill="#201C21" stroke="#2D282E"/>
+          <rect x="34" y="196" width="190" height="118" rx="6" fill="#201C21" stroke="#2D282E"/>
+          <rect x="258" y="196" width="268" height="118" rx="6" fill="#231E24" stroke="#C69C53" stroke-opacity="0.35"/>
+          <rect x="34" y="352" width="492" height="56" rx="6" fill="#201C21" stroke="#2D282E"/>
+
+          <!-- Major Streets -->
+          <line x1="0" y1="175" x2="560" y2="175" stroke="#383239" stroke-width="14"/>
+          <line x1="0" y1="334" x2="560" y2="334" stroke="#332D34" stroke-width="10"/>
+          <line x1="242" y1="0" x2="242" y2="440" stroke="#332D34" stroke-width="10"/>
+
+          <!-- Hinter der Komödie quiet lane -->
+          <path d="M258 256 H526" stroke="#C69C53" stroke-opacity="0.35" stroke-width="6" stroke-dasharray="4 4"/>
+
+          <!-- Street & Landmark Labels -->
+          <text x="48" y="180" fill="#9E958C" font-size="11" font-family="sans-serif" letter-spacing="1.6">FRIEDRICH-EBERT-STRASSE (TRAM KARTHÄUSERSTR.)</text>
+          <text x="48" y="338" fill="#8B827A" font-size="10.5" font-family="sans-serif" letter-spacing="1.5">WILHELMSHÖHER ALLEE (TRAM WEIGELSTR.)</text>
+
+          <text x="310" y="112" fill="#8A8179" font-size="11" font-family="sans-serif" letter-spacing="0.8">Komödie Kassel</text>
+          <circle cx="298" cy="108" r="3.5" fill="#8A8179"/>
+
+          <text x="72" y="260" fill="#8A8179" font-size="11" font-family="sans-serif">Kassel-Mitte · Zentrum</text>
+
+          <!-- Casa Manolo Pin -->
+          <circle cx="384" cy="256" r="24" fill="#E31E24" fill-opacity="0.18"/>
+          <circle cx="384" cy="256" r="9" fill="#E31E24" stroke="#F5F0E8" stroke-width="2.5"/>
+
+          <!-- Label Callout -->
+          <rect x="284" y="206" width="200" height="36" rx="6" fill="#141114" stroke="#C69C53" stroke-opacity="0.55"/>
+          <text x="384" y="222" text-anchor="middle" fill="#F5F0E8" font-size="11.5" font-weight="700" font-family="Georgia, serif">CASA MANOLO SEGUNDO</text>
+          <text x="384" y="235" text-anchor="middle" fill="#C69C53" font-size="9.5" font-family="sans-serif">Hinter der Komödie 13–15</text>
+        </svg>
+
+        <div class="map-visual__overlay">
+          <div>
+            <strong>Mitten in Kassel – ruhig gelegen</strong>
+            <span>ca. 8 Min. Fußweg ab Hauptbahnhof / Friedrichsplatz</span>
+          </div>
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            id="map-card-open-link"
+            class="map-visual__link"
+          >
+            Karte öffnen ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <img
+        src="/branding/casa-manolo-segundo-logo-dark.svg"
+        alt="Casa Manolo Segundo"
+        width="148"
+        height="94"
+        loading="lazy"
+      />
+      <p>
+        Authentische spanische Küche, Tapas, Paella &amp; 50 ausgewählte Weine im Herzen von Kassel.
+      </p>
+    </div>
+
+    <div class="site-footer__col">
+      <h4>Kontakt &amp; Besuch</h4>
+      <p>Hinter der Komödie 13–15</p>
+      <p>34117 Kassel</p>
+      <p class="tabular-nums"><a href="tel:+4956128710531">0561 / 28710531</a></p>
+      <p>Mo – So · 17:00 – 23:00 Uhr</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h4>Direktlinks</h4>
+      <ul>
+        <li><button type="button" id="footer-reserve-btn" data-open-reservation>Tisch reservieren</button></li>
+        <li><a href="/#speisekarte">Digitale Speisekarte</a></li>
+        <li><a href="/menu/Casa-Manolo-Segundo-Speisekarte.pdf" target="_blank" rel="noopener">Speisekarte als PDF</a></li>
+        <li><a href="https://www.bon-bon.de/gutschein/casa-manolo-segundo/" target="_blank" rel="noopener noreferrer">Geschenkgutscheine</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h4>Folgen &amp; Rechtliches</h4>
+      <ul>
+        <li>
+          <a
+            href="https://www.instagram.com/casa_manolo_segundo_kassel/"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="footer-instagram-link"
+          >
+            Instagram · @casa_manolo_segundo_kassel
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.opentable.de/r/casa-manolo-segundo-kassel"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Bewertungen auf OpenTable (4,8 ★)
+          </a>
+        </li>
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© {new Date().getFullYear()} Casa Manolo Segundo · Kassel. Alle Rechte vorbehalten.</p>
+    <p class="site-footer__tagline">Tapas · Paella · Vino</p>
+  </div>
+</footer>
+
+<script>
+  const copyAddrBtn = document.getElementById('copy-address-btn');
+  copyAddrBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('Casa Manolo Segundo, Hinter der Komödie 13-15, 34117 Kassel');
+      copyAddrBtn.textContent = '✓ Adresse kopiert';
+      setTimeout(() => {
+        copyAddrBtn.textContent = 'Adresse kopieren';
+      }, 2200);
+    } catch {
+      // ignore
+    }
+  });
+</script>
+
+<style>
+  .location__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .location__title {
+    margin-top: 0.85rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .location__lead {
+    margin-bottom: 2rem;
+  }
+
+  .location__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .location__block h3 {
+    font-family: var(--font-display);
+    font-size: 1.06rem;
+    font-weight: 500;
+    color: var(--accent-brass-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .location__block p {
+    font-size: 0.92rem;
+    color: var(--text-ivory-muted);
+    line-height: 1.58;
+  }
+
+  .location__block a:hover {
+    color: var(--text-ivory);
+    text-decoration: underline;
+  }
+
+  .location__highlight {
+    color: var(--text-ivory) !important;
+    font-size: 0.84rem !important;
+    margin-top: 0.15rem;
+  }
+
+  .location__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .map-visual {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-dark-strong);
+    background-color: #171417;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .map-visual svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .map-visual__overlay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.35rem;
+    background-color: var(--bg-obsidian);
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .map-visual__overlay strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-ivory);
+  }
+
+  .map-visual__overlay span {
+    font-size: 0.8rem;
+    color: var(--text-ivory-muted);
+  }
+
+  .map-visual__link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-brass-light);
+    white-space: nowrap;
+  }
+
+  .map-visual__link:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: #110e11;
+    border-top: 1px solid var(--border-dark);
+    padding-top: clamp(3.5rem, 6vw, 5rem);
+    padding-bottom: 2.25rem;
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .site-footer__brand img {
+    height: 48px;
+    width: auto;
+    margin-bottom: 1rem;
+  }
+
+  .site-footer__brand p {
+    font-size: 0.88rem;
+    color: var(--text-ivory-muted);
+    max-width: 32ch;
+    line-height: 1.6;
+  }
+
+  .site-footer__col h4 {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--text-ivory);
+    margin-bottom: 0.9rem;
+  }
+
+  .site-footer__col p,
+  .site-footer__col li {
+    font-size: 0.87rem;
+    color: var(--text-ivory-muted);
+    line-height: 1.75;
+  }
+
+  .site-footer__col ul {
+    list-style: none;
+  }
+
+  .site-footer__col a:hover,
+  .site-footer__col button:hover {
+    color: var(--accent-brass-light);
+  }
+
+  .site-footer__bottom {
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.78rem;
+    color: var(--text-ivory-subtle);
+  }
+
+  .site-footer__tagline {
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-brass);
+  }
+
+  @media (max-width: 960px) {
+    .location__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .site-footer__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

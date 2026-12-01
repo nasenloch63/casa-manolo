@@ -1,0 +1,190 @@
+---
+---
+
+<section id="vino-paella" class="section section--obsidian vino-paella">
+  <div class="container">
+    <!-- Part 1: 50 Spanish Wines -->
+    <div class="feature-split" data-reveal>
+      <div class="feature-split__media">
+        <img
+          src="/images/vino-pouring.webp"
+          alt="Spanischer Rotwein wird im Kerzenschein neben Oliven und gereiftem Manchego eingeschenkt"
+          width="1200"
+          height="896"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="feature-split__copy">
+        <p class="eyebrow">La Bodega · 50 Weine · 1 Neue Weinkarte</p>
+        <h2 class="heading-lg feature-split__title">
+          Fünfzig spanische Weine für lange Gespräche.
+        </h2>
+        <p class="lead">
+          Wer Wein liebt, ist im Casa Manolo Segundo zu Hause: Unsere neu kuratierte
+          Weinkarte vereint <strong>50 Positionen</strong> aus Spaniens spannendsten
+          Anbaugebieten – persönlich empfohlen zu Ihrer Tapas-Auswahl.
+        </p>
+
+        <ul class="vino-regions">
+          <li>
+            <strong>Rioja &amp; Ribera del Duero</strong>
+            <span>Samtig gereifte Tempranillos &amp; Reservas – ideal zu Ibérico, Lammkoteletts &amp; Beef Tagliata.</span>
+          </li>
+          <li>
+            <strong>Rueda, Rías Baixas &amp; Cava Rosé</strong>
+            <span>Mineralischer Albariño, frischer Verdejo &amp; feinperliger Cava zu Wildaustern, Sepia &amp; Gambas.</span>
+          </li>
+          <li>
+            <strong>Sangria Casera &amp; Café Barraquito</strong>
+            <span>Hausgemachte Sangria in der Karaffe bis zum kanarischen Espresso-Ritual mit Likör 43 &amp; Zimt.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Part 2: Paella Tradicional Pre-Order Experience -->
+    <div class="feature-split feature-split--reverse" data-reveal>
+      <div class="feature-split__copy">
+        <p class="eyebrow">Tradición Valenciana · Auf Vorbestellung</p>
+        <h2 class="heading-lg feature-split__title">
+          Frische Paella – eigens für Ihren Tisch zubereitet.
+        </h2>
+        <p class="lead">
+          Eine echte spanische Paella kennt keine Abkürzung. Deshalb bereiten wir unsere
+          Paella <strong>ausschließlich frisch auf Vorbestellung</strong> für zwei oder
+          mehrere Personen zu.
+        </p>
+        <p class="feature-split__note">
+          Edler Safran, aromatischer Fond und schonend gegarte Zutaten direkt in der Pfanne:
+          Geben Sie Ihren Paella-Wunsch einfach mit einem Klick bei Ihrer Online-Reservierung
+          an oder sprechen Sie uns vorab kurz telefonisch an.
+        </p>
+
+        <div class="feature-split__actions">
+          <button
+            type="button"
+            id="paella-section-reserve-btn"
+            class="btn btn--primary"
+            data-open-reservation
+            data-preselect-paella="true"
+          >
+            Tisch mit Paella vorbestellen
+          </button>
+          <a href="tel:+4956128710531" id="paella-section-call-btn" class="btn btn--outline-ivory tabular-nums">
+            Telefonisch vorbestellen · 0561 / 28710531
+          </a>
+        </div>
+      </div>
+
+      <div class="feature-split__media">
+        <img
+          src="/images/paella-tradicional.webp"
+          alt="Traditionelle spanische Meeresfrüchte-Paella in der Paellera auf einem Eichentisch im Abendlicht"
+          width="1376"
+          height="768"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vino-paella .container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4.5rem, 8vw, 7.5rem);
+  }
+
+  .feature-split {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2.25rem, 5vw, 4.75rem);
+    align-items: center;
+  }
+
+  .feature-split--reverse {
+    grid-template-columns: 1fr 1.05fr;
+  }
+
+  .feature-split__media {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-dark);
+    box-shadow: var(--shadow-soft);
+    aspect-ratio: 4 / 3;
+  }
+
+  .feature-split__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.85s var(--ease-out-expo);
+  }
+
+  .feature-split__media:hover img {
+    transform: scale(1.035);
+  }
+
+  .feature-split__title {
+    margin-top: 0.9rem;
+    margin-bottom: 1.15rem;
+    text-wrap: balance;
+  }
+
+  .vino-regions {
+    list-style: none;
+    margin-top: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .vino-regions li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .vino-regions strong {
+    font-family: var(--font-display);
+    font-size: 1.06rem;
+    color: var(--accent-brass-light);
+    font-weight: 500;
+  }
+
+  .vino-regions span {
+    font-size: 0.89rem;
+    color: var(--text-ivory-muted);
+  }
+
+  .feature-split__note {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-ivory-muted);
+    max-width: 58ch;
+  }
+
+  .feature-split__actions {
+    margin-top: 1.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 940px) {
+    .feature-split,
+    .feature-split--reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-split--reverse .feature-split__media {
+      order: -1;
+    }
+  }
+</style>

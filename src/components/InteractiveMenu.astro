@@ -1,0 +1,580 @@
+---
+import menuData from '../data/menu.json';
+
+interface MenuVariant {
+  label: string;
+  price: number;
+}
+
+interface MenuItem {
+  name: string;
+  description?: string;
+  price: number | null;
+  priceNote?: string;
+  unit?: string;
+  variants?: MenuVariant[];
+  signature?: boolean;
+  tags?: string[];
+}
+
+interface MenuCategory {
+  id: string;
+  title: string;
+  menuSection: string;
+  items: MenuItem[];
+}
+
+const categories = menuData.categories as MenuCategory[];
+
+const tabGroups = [
+  {
+    id: 'tab-tapas-kalt',
+    label: 'Kalte Tapas & Ibérico',
+    categoryIds: ['tapas-frias-clasicas'],
+  },
+  {
+    id: 'tab-tapas-warm',
+    label: 'Warme & Meeres-Tapas',
+    categoryIds: ['tapas-calientes-mar'],
+  },
+  {
+    id: 'tab-tapas-fleisch',
+    label: 'Fleisch-Tapas',
+    categoryIds: ['tapas-carne'],
+  },
+  {
+    id: 'tab-hauptgerichte',
+    label: 'Fisch, Fleisch & Salate',
+    categoryIds: ['fisch-paella', 'fleisch', 'salate'],
+  },
+  {
+    id: 'tab-desserts-drinks',
+    label: 'Desserts, Aperitivos & Café',
+    categoryIds: ['desserts', 'aperitivos', 'cervezas', 'refrescos', 'cafe'],
+  },
+  {
+    id: 'tab-alle',
+    label: 'Komplette Karte',
+    categoryIds: categories.map((c) => c.id),
+  },
+];
+
+function formatEuro(val: number | null, priceNote?: string): string {
+  if (val === null) return priceNote || 'Auf Anfrage';
+  const formatted = Number.isInteger(val)
+    ? `${val}`
+    : val.toFixed(1).replace('.', ',');
+  return `${formatted} €`;
+}
+---
+
+<section id="speisekarte" class="section section--carta carta">
+  <div class="container">
+    <div class="carta__header" data-reveal>
+      <div class="carta__header-copy">
+        <p class="eyebrow">La Carta Digital · Stand {menuData.menuMeta.version}</p>
+        <h2 class="heading-lg carta__title">Unsere Speise- &amp; Getränkekarte</h2>
+        <p class="lead">
+          Wir empfehlen <strong>3–4 Tapas pro Person</strong> zum gemeinsamen Probieren.
+          Eine erste Ration frisches Ciabattabrot servieren wir Ihnen aufs Haus (jeder weitere Korb 2 €).
+        </p>
+      </div>
+
+      <div class="carta__actions">
+        <a
+          href="/menu/Casa-Manolo-Segundo-Speisekarte.pdf"
+          target="_blank"
+          rel="noopener"
+          id="download-menu-pdf-btn"
+          class="btn btn--outline-ink"
+        >
+          Original-Karte (PDF) öffnen
+        </a>
+      </div>
+    </div>
+
+    <!-- Primary Category Tabs -->
+    <div class="carta__controls" data-reveal>
+      <div class="carta__tabs" role="tablist" aria-label="Speisekarten-Bereiche">
+        {
+          tabGroups.map((tab, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`btn-${tab.id}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              class={`carta__tab ${index === 0 ? 'is-active' : ''}`}
+              data-menu-tab={tab.id}
+              data-categories={tab.categoryIds.join(',')}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Dietary / Highlight Quick Filter -->
+      <div class="carta__filters" role="group" aria-label="Gerichte filtern">
+        <button type="button" id="filter-all" class="carta__filter is-active" data-diet-filter="all">
+          Alle Gerichte
+        </button>
+        <button type="button" id="filter-signature" class="carta__filter" data-diet-filter="signature">
+          Empfehlung des Hauses
+        </button>
+        <button type="button" id="filter-seafood" class="carta__filter" data-diet-filter="seafood">
+          Fisch &amp; Meeresfrüchte
+        </button>
+        <button type="button" id="filter-veggie" class="carta__filter" data-diet-filter="veggie">
+          Vegetarisch &amp; Vegan
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Categories Listing -->
+    <div class="carta__body" id="carta-items-container">
+      {
+        categories.map((cat, catIdx) => (
+          <div
+            class={`carta__section ${catIdx === 0 ? '' : 'is-hidden'}`}
+            data-category-block={cat.id}
+          >
+            <div class="carta__section-head">
+              <h3 class="heading-md carta__section-title">{cat.title}</h3>
+              <span class="carta__section-line" aria-hidden="true"></span>
+            </div>
+
+            <ul class="carta__list">
+              {cat.items.map((item) => {
+                const tags = item.tags || [];
+                const isVeggie = tags.includes('vegetarisch') || tags.includes('vegan');
+                const isSeafood = tags.includes('fisch') || tags.includes('meeresfruechte');
+                const isVegan = tags.includes('vegan');
+                const isGf = tags.includes('glutenfrei');
+
+                return (
+                  <li
+                    class="carta__item"
+                    data-signature={item.signature ? 'true' : 'false'}
+                    data-veggie={isVeggie ? 'true' : 'false'}
+                    data-seafood={isSeafood ? 'true' : 'false'}
+                  >
+                    <div class="carta__item-main">
+                      <div class="carta__item-header">
+                        <span class="carta__item-name">
+                          {item.name}
+                          {item.signature && (
+                            <span class="carta__badge carta__badge--sig">Empfehlung</span>
+                          )}
+                          {isVegan && <span class="carta__badge">Vegan</span>}
+                          {!isVegan && isVeggie && <span class="carta__badge">Vegetarisch</span>}
+                          {isGf && <span class="carta__badge">GF</span>}
+                        </span>
+
+                        <span class="carta__item-dots" aria-hidden="true" />
+
+                        <span class="carta__item-price tabular-nums">
+                          {item.unit && !item.variants && (
+                            <small class="carta__unit">{item.unit}</small>
+                          )}
+                          {formatEuro(item.price, item.priceNote)}
+                        </span>
+                      </div>
+
+                      {item.description && (
+                        <p class="carta__item-desc">{item.description}</p>
+                      )}
+
+                      {item.variants && item.variants.length > 0 && (
+                        <div class="carta__variants tabular-nums">
+                          {item.variants.map((v) => (
+                            <span class="carta__variant-chip">
+                              {v.label}: <strong>{formatEuro(v.price)}</strong>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+
+      <p id="carta-empty-hint" class="carta__empty is-hidden">
+        In dieser Kategorie entspricht kein Eintrag dem gewählten Filter. Wählen Sie oben „Komplette Karte“ oder setzen Sie den Filter zurück.
+      </p>
+    </div>
+
+    <!-- Bottom Menu Footnotes -->
+    <div class="carta__footer">
+      <div class="carta__paella-banner">
+        <div>
+          <strong>Lust auf frisch zubereitete Paella oder unsere heiße Fischplatte für 2–4 Personen?</strong>
+          <p>
+            Wir bereiten Paella traditionell auf Vorbestellung zu. Wählen Sie den Wunsch einfach direkt bei Ihrer Online-Reservierung aus.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="carta-paella-reserve-btn"
+          class="btn btn--primary"
+          data-open-reservation
+          data-preselect-paella="true"
+        >
+          Mit Paella-Wunsch reservieren
+        </button>
+      </div>
+
+      <p class="carta__allergen-note">
+        Alle Preise in Euro inkl. gesetzlicher MwSt. · Bei Fragen zu Allergenen und Zusatzstoffen berät Sie unser Servicepersonal jederzeit gerne am Tisch.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-menu-tab]');
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-diet-filter]');
+  const blocks = document.querySelectorAll<HTMLElement>('[data-category-block]');
+  const emptyHint = document.getElementById('carta-empty-hint');
+
+  let activeCategories = (tabs[0]?.dataset.categories || '').split(',');
+  let activeFilter = 'all';
+
+  function applyMenuState() {
+    let totalVisibleItems = 0;
+
+    blocks.forEach((block) => {
+      const catId = block.dataset.categoryBlock || '';
+      const inTab = activeCategories.includes(catId);
+
+      if (!inTab) {
+        block.classList.add('is-hidden');
+        return;
+      }
+
+      let blockVisibleCount = 0;
+      block.querySelectorAll<HTMLElement>('.carta__item').forEach((item) => {
+        let matches = true;
+        if (activeFilter === 'signature') {
+          matches = item.dataset.signature === 'true';
+        } else if (activeFilter === 'seafood') {
+          matches = item.dataset.seafood === 'true';
+        } else if (activeFilter === 'veggie') {
+          matches = item.dataset.veggie === 'true';
+        }
+
+        item.classList.toggle('is-hidden', !matches);
+        if (matches) blockVisibleCount++;
+      });
+
+      block.classList.toggle('is-hidden', blockVisibleCount === 0);
+      totalVisibleItems += blockVisibleCount;
+    });
+
+    emptyHint?.classList.toggle('is-hidden', totalVisibleItems > 0);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+      activeCategories = (tab.dataset.categories || '').split(',');
+      applyMenuState();
+    });
+  });
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filters.forEach((f) => f.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeFilter = btn.dataset.dietFilter || 'all';
+
+      // When filtering across dietary preferences, if current tab has 0 items, expand to all categories automatically for smoother UX
+      applyMenuState();
+      const anyVisible = Array.from(blocks).some((b) => !b.classList.contains('is-hidden'));
+      if (!anyVisible && activeFilter !== 'all') {
+        const allTab = document.querySelector<HTMLButtonElement>('[data-menu-tab="tab-alle"]');
+        allTab?.click();
+      }
+    });
+  });
+</script>
+
+<style>
+  .carta__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .carta__title {
+    margin-top: 0.75rem;
+    margin-bottom: 0.85rem;
+    color: var(--text-ink);
+  }
+
+  .carta__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .carta__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .carta__tab {
+    padding: 0.72rem 1.2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light-strong);
+    background-color: var(--bg-carta-card);
+    color: var(--text-ink-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.22s ease;
+  }
+
+  .carta__tab:hover {
+    border-color: var(--text-ink);
+    color: var(--text-ink);
+  }
+
+  .carta__tab.is-active {
+    background-color: var(--text-ink);
+    border-color: var(--text-ink);
+    color: var(--bg-carta);
+  }
+
+  .carta__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .carta__filter {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-ink-muted);
+    border: 1px solid transparent;
+    background-color: var(--bg-carta-elevated);
+    transition: all 0.2s ease;
+  }
+
+  .carta__filter:hover {
+    color: var(--text-ink);
+  }
+
+  .carta__filter.is-active {
+    background-color: hsla(358, 78%, 50%, 0.11);
+    border-color: hsla(358, 78%, 45%, 0.35);
+    color: hsl(358, 78%, 38%);
+    font-weight: 600;
+  }
+
+  .carta__body {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .carta__section.is-hidden,
+  .carta__item.is-hidden,
+  .carta__empty.is-hidden {
+    display: none;
+  }
+
+  .carta__section-head {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .carta__section-title {
+    color: var(--text-ink);
+    white-space: nowrap;
+  }
+
+  .carta__section-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-light-strong);
+  }
+
+  .carta__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4.5vw, 4rem);
+    row-gap: 1.35rem;
+  }
+
+  .carta__item {
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .carta__item-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .carta__item-name {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 550;
+    color: var(--text-ink);
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .carta__badge {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.48rem;
+    border-radius: 4px;
+    background-color: var(--bg-carta-elevated);
+    color: var(--text-ink-muted);
+  }
+
+  .carta__badge--sig {
+    background-color: hsla(358, 78%, 50%, 0.12);
+    color: hsl(358, 78%, 40%);
+  }
+
+  .carta__item-dots {
+    flex: 1;
+    border-bottom: 1px dotted hsla(28, 20%, 20%, 0.22);
+    min-width: 16px;
+    transform: translateY(-3px);
+  }
+
+  .carta__item-price {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-ink);
+    white-space: nowrap;
+  }
+
+  .carta__unit {
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--text-ink-subtle);
+    margin-right: 0.35rem;
+  }
+
+  .carta__item-desc {
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    line-height: 1.52;
+    color: var(--text-ink-muted);
+  }
+
+  .carta__variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+  }
+
+  .carta__variant-chip {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    background-color: var(--bg-carta-elevated);
+    color: var(--text-ink);
+  }
+
+  .carta__empty {
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--bg-carta-elevated);
+    border-radius: var(--radius-sm);
+    color: var(--text-ink-muted);
+  }
+
+  .carta__footer {
+    margin-top: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .carta__paella-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+    background-color: var(--bg-carta-card);
+    border: 1px solid var(--border-light-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-carta);
+  }
+
+  .carta__paella-banner strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--text-ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .carta__paella-banner p {
+    font-size: 0.9rem;
+    color: var(--text-ink-muted);
+    max-width: 62ch;
+  }
+
+  .carta__allergen-note {
+    font-size: 0.78rem;
+    color: var(--text-ink-subtle);
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .carta__list {
+      grid-template-columns: 1fr;
+    }
+
+    .carta__tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: none;
+    }
+
+    .carta__tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carta__tab {
+      flex-shrink: 0;
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import StorySection from '../components/StorySection.astro';
+import SignatureShowcase from '../components/SignatureShowcase.astro';
+import InteractiveMenu from '../components/InteractiveMenu.astro';
+import WineAndPaella from '../components/WineAndPaella.astro';
+import VouchersAndEvents from '../components/VouchersAndEvents.astro';
+import ReservationModal from '../components/ReservationModal.astro';
+import LocationFooter from '../components/LocationFooter.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <StorySection />
+    <SignatureShowcase />
+    <InteractiveMenu />
+    <WineAndPaella />
+    <VouchersAndEvents />
+    <ReservationModal />
+    <LocationFooter />
+  </main>
+</BaseLayout>

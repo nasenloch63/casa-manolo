@@ -1,0 +1,661 @@
+---
+const openTableRestaurantUrl = 'https://www.opentable.de/r/casa-manolo-segundo-kassel';
+const openTableRid = import.meta.env.PUBLIC_OPENTABLE_RID || '';
+---
+
+<!-- Dedicated On-Page Reservation Conversion Section -->
+<section id="reservierung" class="section section--obsidian reserve-cta">
+  <div class="container container--narrow">
+    <div class="reserve-box" data-reveal>
+      <div class="reserve-box__intro">
+        <p class="eyebrow">Tischreservierung · Täglich 17:00 – 23:00 Uhr</p>
+        <h2 class="heading-lg reserve-box__title">Sichern Sie sich Ihren Tisch für heute Abend.</h2>
+        <p class="lead reserve-box__lead">
+          Da unser Haus besonders am Wochenende und vor Vorstellungen in der Komödie gut besucht ist,
+          empfehlen wir eine kurze Online-Reservierung. Spontane Besuche an der Weinbar sind nach
+          Verfügbarkeit jederzeit herzlich willkommen.
+        </p>
+      </div>
+
+      <div class="reserve-box__actions">
+        <button
+          type="button"
+          id="section-open-modal-btn"
+          class="btn btn--primary reserve-box__main-btn"
+          data-open-reservation
+        >
+          Online Tisch reservieren
+        </button>
+        <a
+          href="tel:+4956128710531"
+          id="section-call-direct-btn"
+          class="btn btn--outline-ivory tabular-nums"
+        >
+          Telefonisch · 0561 / 28710531
+        </a>
+      </div>
+
+      <div class="reserve-box__perks">
+        <span>✓ Sofortige Online-Bestätigung via OpenTable</span>
+        <span>✓ Paella- &amp; Tischwünsche direkt auswählbar</span>
+        <span>✓ Gruppen ab 7 Personen persönlich betreut</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seamless In-Page Reservation Modal -->
+<div
+  id="reservation-modal"
+  class="res-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="res-modal-title"
+  aria-hidden="true"
+  data-opentable-url={openTableRestaurantUrl}
+  data-opentable-rid={openTableRid}
+>
+  <div class="res-modal__backdrop" data-close-reservation></div>
+
+  <div class="res-modal__panel" role="document">
+    <div class="res-modal__header">
+      <div>
+        <span class="res-modal__kicker">Casa Manolo Segundo · Kassel</span>
+        <h2 id="res-modal-title" class="heading-md res-modal__title">Tisch reservieren</h2>
+      </div>
+      <button
+        type="button"
+        id="res-modal-close-btn"
+        class="res-modal__close"
+        aria-label="Reservierungsfenster schließen"
+        data-close-reservation
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="res-modal__body">
+      <div class="res-modal__grid">
+        <div class="res-field">
+          <label for="modal-guests">Personenanzahl</label>
+          <select id="modal-guests">
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 Personen</option>
+            <option value="3">3 Personen</option>
+            <option value="4">4 Personen</option>
+            <option value="5">5 Personen</option>
+            <option value="6">6 Personen</option>
+            <option value="8">7+ Personen (Gruppentafel)</option>
+          </select>
+        </div>
+
+        <div class="res-field">
+          <label for="modal-date">Wunschdatum</label>
+          <input type="date" id="modal-date" />
+        </div>
+
+        <div class="res-field">
+          <label for="modal-time">Uhrzeit</label>
+          <select id="modal-time">
+            <option value="17:00">17:00 Uhr</option>
+            <option value="17:30">17:30 Uhr</option>
+            <option value="18:00">18:00 Uhr</option>
+            <option value="18:30">18:30 Uhr</option>
+            <option value="19:00" selected>19:00 Uhr</option>
+            <option value="19:30">19:30 Uhr</option>
+            <option value="20:00">20:00 Uhr</option>
+            <option value="20:30">20:30 Uhr</option>
+            <option value="21:00">21:00 Uhr</option>
+            <option value="21:30">21:30 Uhr</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Optional Table & Culinary Wishes -->
+      <div class="res-wishes">
+        <span class="res-wishes__label">Optionale Wünsche für Ihren Abend</span>
+        <div class="res-wishes__chips">
+          <label class="wish-chip" for="wish-paella">
+            <input type="checkbox" id="wish-paella" value="Frische Paella auf Vorbestellung" />
+            <span>Frische Paella vorbestellen</span>
+          </label>
+          <label class="wish-chip" for="wish-plato">
+            <input type="checkbox" id="wish-plato" value="Plato Casa Manolo (heiße Fischplatte)" />
+            <span>Heiße Fischplatte (Plato Casa Manolo)</span>
+          </label>
+          <label class="wish-chip" for="wish-theater">
+            <input type="checkbox" id="wish-theater" value="Theaterbesuch im Anschluss (Komödie)" />
+            <span>Vor Theaterbesuch (Komödie)</span>
+          </label>
+          <label class="wish-chip" for="wish-quiet">
+            <input type="checkbox" id="wish-quiet" value="Wunsch: ruhiger Tisch zu zweit / Anlass" />
+            <span>Ruhiger Tisch / Besonderer Anlass</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Auto-generated Special Request Note for 1-click Copy -->
+      <div id="res-note-box" class="res-note is-hidden">
+        <div class="res-note__top">
+          <span>Vorbereitete Notiz für das Feld „Besondere Wünsche“:</span>
+          <button type="button" id="copy-wish-note-btn" class="res-note__copy">
+            Notiz kopieren
+          </button>
+        </div>
+        <p id="res-note-preview" class="res-note__text"></p>
+      </div>
+
+      <!-- Group Notice for 7+ Guests -->
+      <div id="res-group-banner" class="res-group-banner is-hidden">
+        <strong>Hinweis für Gruppen ab 7 Personen:</strong>
+        <p>
+          Damit wir für Ihre Runde eine gemeinsame Tafel eindecken (und auf Wunsch Paella oder
+          Tapas-Platten vorbereiten) können, stimmen wir Gruppenreservierungen gerne kurz telefonisch
+          ab – oder prüfen Sie freie Tische direkt auf OpenTable.
+        </p>
+      </div>
+
+      {
+        openTableRid && (
+          <div class="res-widget-frame">
+            <iframe
+              title="OpenTable Reservierung Casa Manolo Segundo"
+              src={`https://www.opentable.de/widget/reservation/canvas?rid=${openTableRid}&type=standard&theme=standard&color=1&dark=true&lang=de-DE`}
+              loading="lazy"
+            />
+          </div>
+        )
+      }
+
+      <div class="res-modal__footer">
+        <a
+          href={openTableRestaurantUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          id="modal-confirm-opentable-link"
+          class="btn btn--primary res-modal__submit"
+        >
+          Verfügbare Tische auf OpenTable bestätigen →
+        </a>
+        <a
+          href="tel:+4956128710531"
+          id="modal-call-fallback-link"
+          class="btn btn--outline-ivory tabular-nums"
+        >
+          Direkt im Restaurant anrufen · 0561 / 28710531
+        </a>
+      </div>
+
+      <p class="res-modal__subnote">
+        Offizielle Echtzeit-Reservierung von Casa Manolo Segundo über OpenTable · Kostenlose Stornierung möglich.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('reservation-modal');
+  const heroForm = document.getElementById('hero-quick-reserve-form') as HTMLFormElement | null;
+  const heroGuests = document.getElementById('hero-guests') as HTMLSelectElement | null;
+  const heroDate = document.getElementById('hero-date') as HTMLInputElement | null;
+  const heroTime = document.getElementById('hero-time') as HTMLSelectElement | null;
+  const heroPaella = document.getElementById('hero-paella-check') as HTMLInputElement | null;
+
+  const modalGuests = document.getElementById('modal-guests') as HTMLSelectElement | null;
+  const modalDate = document.getElementById('modal-date') as HTMLInputElement | null;
+  const modalTime = document.getElementById('modal-time') as HTMLSelectElement | null;
+  const wishPaella = document.getElementById('wish-paella') as HTMLInputElement | null;
+  const wishCheckboxes = document.querySelectorAll<HTMLInputElement>('.res-wishes input[type="checkbox"]');
+
+  const noteBox = document.getElementById('res-note-box');
+  const notePreview = document.getElementById('res-note-preview');
+  const copyNoteBtn = document.getElementById('copy-wish-note-btn');
+  const groupBanner = document.getElementById('res-group-banner');
+  const confirmLink = document.getElementById('modal-confirm-opentable-link') as HTMLAnchorElement | null;
+
+  // Initialize today's date in Europe/Berlin
+  function getTodayISO(): string {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Berlin',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+      return parts;
+    } catch {
+      return new Date().toISOString().split('T')[0];
+    }
+  }
+
+  const todayStr = getTodayISO();
+  [heroDate, modalDate].forEach((input) => {
+    if (input) {
+      input.min = todayStr;
+      if (!input.value) input.value = todayStr;
+    }
+  });
+
+  function syncReservationLinkAndNotes() {
+    if (!modal || !modalGuests || !modalDate || !modalTime || !confirmLink) return;
+    const baseUrl = modal.dataset.opentableUrl || 'https://www.opentable.de/r/casa-manolo-segundo-kassel';
+    const covers = modalGuests.value || '2';
+    const dateVal = modalDate.value || todayStr;
+    const timeVal = modalTime.value || '19:00';
+
+    // Construct parameterized OpenTable URL
+    const dateTimeParam = `${dateVal}T${timeVal}:00`;
+    const url = new URL(baseUrl);
+    url.searchParams.set('covers', covers);
+    url.searchParams.set('dateTime', dateTimeParam);
+    confirmLink.href = url.toString();
+
+    // Group hint
+    const isGroup = Number(covers) >= 7;
+    groupBanner?.classList.toggle('is-hidden', !isGroup);
+
+    // Special wishes note builder
+    const selectedWishes = Array.from(wishCheckboxes)
+      .filter((cb) => cb.checked)
+      .map((cb) => cb.value);
+
+    if (selectedWishes.length > 0 && noteBox && notePreview) {
+      const text = `Reservierung für ${covers} Pers. (${timeVal} Uhr) – ${selectedWishes.join(' · ')}`;
+      notePreview.textContent = text;
+      noteBox.classList.remove('is-hidden');
+    } else if (noteBox) {
+      noteBox.classList.add('is-hidden');
+    }
+  }
+
+  function openReservationModal(opts?: { preselectPaella?: boolean; preselectGuests?: string; fromHero?: boolean }) {
+    if (!modal) return;
+
+    if (opts?.fromHero && heroGuests && heroDate && heroTime && modalGuests && modalDate && modalTime) {
+      modalGuests.value = heroGuests.value;
+      modalDate.value = heroDate.value || todayStr;
+      modalTime.value = heroTime.value;
+      if (wishPaella && heroPaella) {
+        wishPaella.checked = heroPaella.checked;
+      }
+    }
+
+    if (opts?.preselectPaella && wishPaella) {
+      wishPaella.checked = true;
+    }
+    if (opts?.preselectGuests && modalGuests) {
+      modalGuests.value = opts.preselectGuests;
+    }
+
+    syncReservationLinkAndNotes();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeReservationModal() {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  // Bind Hero Quick-Reserve Form
+  heroForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    openReservationModal({ fromHero: true });
+  });
+
+  // Bind all [data-open-reservation] triggers
+  document.querySelectorAll<HTMLElement>('[data-open-reservation]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openReservationModal({
+        preselectPaella: btn.dataset.preselectPaella === 'true',
+        preselectGuests: btn.dataset.preselectGuests,
+      });
+    });
+  });
+
+  // Bind close triggers & ESC key
+  document.querySelectorAll<HTMLElement>('[data-close-reservation]').forEach((el) => {
+    el.addEventListener('click', closeReservationModal);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
+      closeReservationModal();
+    }
+  });
+
+  [modalGuests, modalDate, modalTime].forEach((ctrl) => {
+    ctrl?.addEventListener('change', syncReservationLinkAndNotes);
+  });
+
+  wishCheckboxes.forEach((cb) => {
+    cb.addEventListener('change', syncReservationLinkAndNotes);
+  });
+
+  copyNoteBtn?.addEventListener('click', async () => {
+    const text = notePreview?.textContent || '';
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyNoteBtn.textContent = '✓ Kopiert für OpenTable';
+      setTimeout(() => {
+        copyNoteBtn.textContent = 'Notiz kopieren';
+      }, 2400);
+    } catch {
+      // Clipboard fallback ignored gracefully
+    }
+  });
+
+  syncReservationLinkAndNotes();
+</script>
+
+<style>
+  .reserve-box {
+    padding: clamp(2.25rem, 5vw, 3.75rem);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at top right, hsla(38, 48%, 55%, 0.1), transparent 60%),
+      var(--bg-obsidian-elevated);
+    border: 1px solid hsla(38, 48%, 55%, 0.25);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.85rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .reserve-box__title {
+    margin-top: 0.85rem;
+    margin-bottom: 1rem;
+    text-wrap: balance;
+  }
+
+  .reserve-box__lead {
+    margin-inline: auto;
+  }
+
+  .reserve-box__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+
+  .reserve-box__main-btn {
+    padding-inline: 2.25rem;
+  }
+
+  .reserve-box__perks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-dark);
+    width: 100%;
+    font-size: 0.82rem;
+    color: var(--text-ivory-muted);
+  }
+
+  /* Modal Overlay */
+  .res-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .res-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .res-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(10, 8, 10, 0.82);
+    backdrop-filter: blur(8px);
+  }
+
+  .res-modal__panel {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 640px;
+    max-height: 92svh;
+    overflow-y: auto;
+    background-color: var(--bg-obsidian-elevated);
+    border: 1px solid hsla(38, 48%, 55%, 0.32);
+    border-radius: var(--radius-md);
+    padding: clamp(1.4rem, 3.5vw, 2.25rem);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    transform: translateY(14px) scale(0.985);
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+
+  .res-modal.is-open .res-modal__panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .res-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border-dark);
+    margin-bottom: 1.35rem;
+  }
+
+  .res-modal__kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-brass);
+    margin-bottom: 0.2rem;
+  }
+
+  .res-modal__title {
+    color: var(--text-ivory);
+  }
+
+  .res-modal__close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-dark);
+    color: var(--text-ivory-muted);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .res-modal__close:hover {
+    color: var(--text-ivory);
+    border-color: var(--text-ivory);
+  }
+
+  .res-modal__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .res-modal__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .res-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.7rem 0.85rem;
+    background-color: var(--bg-obsidian);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+  }
+
+  .res-field label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-ivory-subtle);
+  }
+
+  .res-field select,
+  .res-field input {
+    background: transparent;
+    border: none;
+    color: var(--text-ivory);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color-scheme: dark;
+    width: 100%;
+  }
+
+  .res-field select option {
+    background-color: var(--bg-obsidian-elevated);
+    color: var(--text-ivory);
+  }
+
+  .res-wishes__label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-ivory-muted);
+    margin-bottom: 0.65rem;
+  }
+
+  .res-wishes__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wish-chip {
+    cursor: pointer;
+  }
+
+  .wish-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .wish-chip span {
+    display: inline-block;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-obsidian);
+    border: 1px solid var(--border-dark);
+    color: var(--text-ivory-muted);
+    transition: all 0.2s ease;
+  }
+
+  .wish-chip input:checked + span {
+    background-color: hsla(358, 78%, 50%, 0.15);
+    border-color: var(--accent-crimson);
+    color: var(--text-ivory);
+  }
+
+  .res-note,
+  .res-group-banner {
+    padding: 0.95rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-obsidian);
+    border: 1px solid hsla(38, 48%, 55%, 0.3);
+  }
+
+  .res-note.is-hidden,
+  .res-group-banner.is-hidden {
+    display: none;
+  }
+
+  .res-note__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-ivory-subtle);
+    margin-bottom: 0.4rem;
+  }
+
+  .res-note__copy {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-brass-light);
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    border: 1px solid hsla(38, 48%, 55%, 0.35);
+  }
+
+  .res-note__text {
+    font-size: 0.86rem;
+    color: var(--text-ivory);
+  }
+
+  .res-group-banner strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--accent-brass-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .res-group-banner p {
+    font-size: 0.83rem;
+    color: var(--text-ivory-muted);
+    line-height: 1.5;
+  }
+
+  .res-widget-frame iframe {
+    width: 100%;
+    min-height: 360px;
+    border: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .res-modal__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .res-modal__submit {
+    width: 100%;
+    padding-block: 1rem;
+  }
+
+  .res-modal__subnote {
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--text-ivory-subtle);
+  }
+
+  @media (max-width: 620px) {
+    .res-modal__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

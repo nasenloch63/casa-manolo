@@ -1,0 +1,752 @@
+{
+  "restaurant": {
+    "name": "Casa Manolo Segundo",
+    "shortName": "Casa Manolo",
+    "tagline": "Tapas | Paella | Vino – Authentische spanische Küche in Kassel seit über 10 Jahren",
+    "owner": "Silvia Vidal Rubio",
+    "address": {
+      "street": "Hinter der Komödie 13-15",
+      "postalCode": "34117",
+      "city": "Kassel",
+      "district": "Mitte / Theaterviertel",
+      "country": "DE"
+    },
+    "phone": "+49 561 28710531",
+    "phoneDisplay": "0561 / 28710531",
+    "instagram": "https://www.instagram.com/casa_manolo_segundo_kassel/",
+    "instagramHandle": "@casa_manolo_segundo_kassel",
+    "openingHours": {
+      "mondayToSunday": "17:00 – 23:00 Uhr",
+      "daysOpen": 7,
+      "restDay": "Kein Ruhetag (täglich geöffnet)"
+    },
+    "reservation": {
+      "provider": "OpenTable",
+      "directUrl": "https://www.opentable.de/r/casa-manolo-segundo-kassel",
+      "widgetNotes": "Supports OpenTable RestRef embedded modal/iframe widget + deep-linked party size & date/time query parameters (?covers=N&dateTime=YYYY-MM-DDTHH:MM)",
+      "legacyZenchefInactive": "rpid_09MN1M9V (374419 - disabled)"
+    },
+    "brandColors": {
+      "crimson": "#E31E24",
+      "obsidian": "#1F1B20"
+    },
+    "wineHighlight": "50 ausgewählte spanische Weine · 1 kuratierte Weinkarte",
+    "socialProof": {
+      "googleRating": 4.5,
+      "googleReviews": 1160,
+      "openTableRating": 4.8,
+      "openTableReviews": 351,
+      "instagramFollowers": 4370,
+      "facebookFollowers": 2600
+    },
+    "vouchers": {
+      "provider": "BON BON",
+      "url": "https://www.bon-bon.de/gutschein/casa-manolo-segundo/"
+    }
+  },
+  "menuMeta": {
+    "version": "08-2025",
+    "currency": "EUR",
+    "notes": [
+      "Wir empfehlen 3–4 Tapas pro Person.",
+      "Eine Ration frisches Ciabattabrot gibt es bei uns aufs Haus, jeder weitere Korb Brot kostet 2 €.",
+      "Unsere Fischplatte gibt es auch für mehrere Personen serviert auf einer heißen Platte.",
+      "Lust auf Paella? Wir bereiten Paella auf Vorbestellung zu – auch für mehrere Personen. Sprechen Sie gerne unser Servicepersonal an.",
+      "Bei Fragen zu Allergenen und Zusatzstoffen wenden Sie sich bitte an unser Personal."
+    ]
+  },
+  "categories": [
+    {
+      "id": "tapas-frias-clasicas",
+      "title": "Tapas · Kalte Klassiker & Ibérico",
+      "menuSection": "TAPAS",
+      "items": [
+        {
+          "name": "Aioli",
+          "description": "Ciabattabrot mit hausgemachtem Knoblauchdip",
+          "price": 5.0,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Crema de Dátiles",
+          "description": "Ciabattabrot mit Frischkäsedatteldip",
+          "price": 5.0,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Crema de Atún",
+          "description": "Ciabattabrot mit Manolos Thunfischcreme",
+          "price": 5.0,
+          "tags": [
+            "fisch"
+          ]
+        },
+        {
+          "name": "Aceitunas",
+          "description": "Gemischte Oliven in Kräuter eingelegt",
+          "price": 5.0,
+          "tags": [
+            "vegan",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Ostras",
+          "description": "Wildauster aus der Nordsee | Schalotten-Vinaigrette | Zitrone",
+          "price": 6.0,
+          "unit": "Stk.",
+          "variants": [
+            {
+              "label": "1 Stück",
+              "price": 6.0
+            },
+            {
+              "label": "Halbes Dutzend (6 Stk.)",
+              "price": 36.0
+            },
+            {
+              "label": "Ein Dutzend (12 Stk.)",
+              "price": 72.0
+            }
+          ],
+          "signature": true,
+          "tags": [
+            "meeresfruechte"
+          ]
+        },
+        {
+          "name": "Verdura a la Plancha",
+          "description": "Gegrilltes Gemüse | eingelegt",
+          "price": 14.0,
+          "tags": [
+            "vegan",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Queso Manchego D.O.",
+          "description": "Spanischer Schafskäse | 12 Monate gereift | Feigensenf",
+          "price": 14.0,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Boquerones en Vinagre",
+          "description": "Eingelegte Sardellenfilets",
+          "price": 8.5,
+          "tags": [
+            "fisch"
+          ]
+        },
+        {
+          "name": "Jamón Ibérico",
+          "description": "Feinster Ibérico-Schinken",
+          "price": 16.0,
+          "signature": true,
+          "tags": [
+            "iberico"
+          ]
+        },
+        {
+          "name": "Tabla Queso",
+          "description": "Gemischte Käseplatte | Feigensenf | Meersalzbutter",
+          "price": 15.0,
+          "tags": [
+            "vegetarisch",
+            "sharing"
+          ]
+        },
+        {
+          "name": "Tabla Ibérico",
+          "description": "Gemischte Ibérico-Wurst & Käsespezialitäten | Zweierlei Dip | Oliven | Feigensenf",
+          "price": 25.0,
+          "signature": true,
+          "tags": [
+            "iberico",
+            "sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tapas-calientes-mar",
+      "title": "Tapas · Warme Gemüse- & Meeres-Tapas",
+      "menuSection": "TAPAS",
+      "items": [
+        {
+          "name": "Pimientos de Padrón",
+          "description": "Grüne Paprikaschoten | feinstes Olivenöl | Meersalz",
+          "price": 9.0,
+          "signature": true,
+          "tags": [
+            "vegan",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Champiñones al Ajillo",
+          "description": "Champignons | Knoblauch | Kräuter",
+          "price": 8.0,
+          "tags": [
+            "vegetarisch",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Patatas Bravas con Aioli",
+          "description": "Frittierte Kartoffelecken | Aioli",
+          "price": 6.0,
+          "signature": true,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Alcachofas Empanadas",
+          "description": "Panierte Artischockenherzen | gefüllt mit gereiftem Parmesan",
+          "price": 7.0,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Burrata Lover",
+          "description": "Schmortomaten | geröstetes Ciabatta | Sonderform des Mozzarellas | cremig | süßlich | weltklasse",
+          "price": 15.0,
+          "signature": true,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Queso Cabra Gratinado",
+          "description": "Gratinierter Ziegenkäse | geröstete Mandeln | Honig",
+          "price": 12.0,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Boquerones Fritos",
+          "description": "Frittierte Sardellen",
+          "price": 9.5,
+          "tags": [
+            "fisch"
+          ]
+        },
+        {
+          "name": "Calamares Fritos",
+          "description": "Frittierte Tintenfischringe",
+          "price": 9.5,
+          "tags": [
+            "meeresfruechte"
+          ]
+        },
+        {
+          "name": "Fritto Mixto",
+          "description": "Frittierter Mix | Sardellen | Wildcalamari | Garnelen | feinste Safran-Aioli",
+          "price": 19.0,
+          "tags": [
+            "meeresfruechte",
+            "sharing"
+          ]
+        },
+        {
+          "name": "Chopos",
+          "description": "Gegrillte Wildcalamari | Knoblauchöl",
+          "price": 16.0,
+          "tags": [
+            "meeresfruechte",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Sepia",
+          "description": "Gegrillte Sepia | Knoblauchöl",
+          "price": 16.0,
+          "tags": [
+            "meeresfruechte",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Gambas al Ajillo",
+          "description": "Gebratene Garnelen | pikantes Knoblauchöl | ausgelöst",
+          "price": 13.0,
+          "signature": true,
+          "tags": [
+            "meeresfruechte",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Gambas a la Plancha",
+          "description": "Gegrillte Garnelen | Meersalz | 6 Stk.",
+          "price": 18.0,
+          "tags": [
+            "meeresfruechte",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Salmón a la Plancha",
+          "description": "Gegrilltes Lachsfilet | Salsa Verde",
+          "price": 15.0,
+          "tags": [
+            "fisch",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Dátiles con Bacon y Almendra",
+          "description": "Datteln im Speckmantel | gespickt mit gerösteten Mandeln",
+          "price": 8.0,
+          "tags": [
+            "klassiker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tapas-carne",
+      "title": "Tapas · Fleisch-Spezialitäten",
+      "menuSection": "TAPAS",
+      "items": [
+        {
+          "name": "Chorizo Frito",
+          "description": "Frittierte würzige Paprikaknoblauchwurst",
+          "price": 8.0,
+          "tags": [
+            "fleisch"
+          ]
+        },
+        {
+          "name": "Pincho Moruno",
+          "description": "Gegrillter Schweinefiletspieß | Knoblauchöl",
+          "price": 12.0,
+          "tags": [
+            "fleisch",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Pincho de Pollo",
+          "description": "Gegrillter Hähnchenbrustfiletspieß | Knoblauchöl",
+          "price": 12.0,
+          "tags": [
+            "gefluegel",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Muslos de Pollo",
+          "description": "Geschmorte Hähnchenunterkeule | würziger Knoblauchweißweinsugo | 2 Stk.",
+          "price": 12.0,
+          "tags": [
+            "gefluegel"
+          ]
+        },
+        {
+          "name": "Croquetas Jamón Ibérico",
+          "description": "Kross frittierte Kroketten | gefüllt mit Ibéricoschinken | pikante Currymayo",
+          "price": 6.0,
+          "unit": "2 Stk.",
+          "signature": true,
+          "tags": [
+            "iberico"
+          ]
+        },
+        {
+          "name": "Conejo",
+          "description": "Geschmorte Kaninchenkeule | würziger Knoblauchweißweinsugo",
+          "price": 16.0,
+          "tags": [
+            "fleisch"
+          ]
+        },
+        {
+          "name": "Chuletas de Cordero",
+          "description": "Gegrillte Lammkoteletts | fruchtig scharfe Salsa",
+          "price": 14.0,
+          "unit": "2 Stk.",
+          "tags": [
+            "lamm",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Albóndigas",
+          "description": "Würzige Hackbällchen | Tomatensugo | regionales Rinderhack",
+          "price": 10.0,
+          "tags": [
+            "rind"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salate",
+      "title": "Salate",
+      "menuSection": "SALATE",
+      "items": [
+        {
+          "name": "Ensalada Mixta",
+          "description": "Knackiger Wildkräutersalat | Balsamico",
+          "price": 14.0,
+          "tags": [
+            "vegan",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Ensalada de Tomate",
+          "description": "Cherrytomaten | rote Zwiebeln | Oregano | Balsamico",
+          "price": 10.0,
+          "tags": [
+            "vegan",
+            "glutenfrei"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fleisch",
+      "title": "Fleisch · Hauptgerichte & Grillplatten",
+      "menuSection": "FLEISCH",
+      "items": [
+        {
+          "name": "Beef Tagliata",
+          "description": "Feinstes marmoriertes Rumpsteak | Rosa gegrillt | aufgeschnitten 350g | Freiland | 36 Monate gereifter Parmesan D.O.P. | Sal de Ibiza",
+          "price": 44.0,
+          "signature": true,
+          "tags": [
+            "rind",
+            "glutenfrei"
+          ]
+        },
+        {
+          "name": "Parrillada de Carne",
+          "description": "Grillplatte mit verschiedenen Fleischsorten | Lammkotelett | Rumpsteak | Schweinefiletspieß | Patatas Bravas | Grillgemüse | Mojo rojo",
+          "price": 34.0,
+          "signature": true,
+          "tags": [
+            "fleisch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisch-paella",
+      "title": "Fisch, Heiße Platten & Paella",
+      "menuSection": "FISCH",
+      "items": [
+        {
+          "name": "Sopa de Pescado",
+          "description": "Fischsuppe | Meeresfrüchte | Edelfischeinlage | Edler Safran",
+          "price": 16.0,
+          "tags": [
+            "fisch",
+            "meeresfruechte"
+          ]
+        },
+        {
+          "name": "Plato Pescado",
+          "description": "Seehechtfilet | Calamares | Boquerones | Sepia | Garnelen | Aioli | Salatbeilage | gebraten",
+          "price": 34.0,
+          "tags": [
+            "fisch",
+            "meeresfruechte"
+          ]
+        },
+        {
+          "name": "Plato Casa Manolo",
+          "description": "Lachsfilet | Seehechtfilet | Wildcalamari | Sepia | Garnelen | Muscheln | Salatbeilage | gegrillt – auch für mehrere Personen auf einer heißen Platte serviert",
+          "price": 34.0,
+          "variants": [
+            {
+              "label": "1 Person",
+              "price": 34.0
+            },
+            {
+              "label": "Für 2 Personen (heiße Platte)",
+              "price": 68.0
+            },
+            {
+              "label": "Für 4 Personen (heiße Platte)",
+              "price": 136.0
+            }
+          ],
+          "signature": true,
+          "tags": [
+            "fisch",
+            "meeresfruechte",
+            "sharing"
+          ]
+        },
+        {
+          "name": "Paella Tradicional (auf Vorbestellung)",
+          "description": "Frisch nach traditionellem Rezept zubereitet – auch für mehrere Personen. Bitte bei der Reservierung angeben oder unser Servicepersonal ansprechen.",
+          "price": null,
+          "priceNote": "Auf Vorbestellung",
+          "signature": true,
+          "tags": [
+            "vorbestellung",
+            "sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "title": "Desserts",
+      "menuSection": "DESSERTS",
+      "items": [
+        {
+          "name": "Crema Catalana",
+          "description": "Traditionelle katalanische Karamellcreme",
+          "price": 10.0,
+          "signature": true,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Warmes Schokoladenküchlein",
+          "description": "Mit Eis",
+          "price": 12.0,
+          "tags": [
+            "vegetarisch"
+          ]
+        },
+        {
+          "name": "Churros",
+          "description": "Mit Nutella",
+          "price": 10.0,
+          "signature": true,
+          "tags": [
+            "vegetarisch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aperitivos",
+      "title": "Aperitivos, Sangria & Drinks",
+      "menuSection": "APERITIVOS",
+      "items": [
+        {
+          "name": "Cava Rosé",
+          "unit": "0,1 L",
+          "price": 7.0
+        },
+        {
+          "name": "Aperol Spritz",
+          "price": 9.0
+        },
+        {
+          "name": "Sarti Spritz",
+          "price": 9.0
+        },
+        {
+          "name": "Himbeer Spritz",
+          "price": 9.0
+        },
+        {
+          "name": "Aperitivo Rosato",
+          "price": 9.0
+        },
+        {
+          "name": "Lillet Wildberry",
+          "price": 9.0
+        },
+        {
+          "name": "Sangria",
+          "description": "Hausgemachter Sangria",
+          "price": 8.0,
+          "unit": "0,25 L",
+          "variants": [
+            {
+              "label": "0,25 L",
+              "price": 8.0
+            },
+            {
+              "label": "0,5 L",
+              "price": 10.0
+            },
+            {
+              "label": "1,0 L Karaffe",
+              "price": 22.0
+            }
+          ],
+          "signature": true
+        },
+        {
+          "name": "Aperol Sour",
+          "price": 12.0
+        },
+        {
+          "name": "Whisky Sour",
+          "price": 12.0
+        },
+        {
+          "name": "Espresso Martini",
+          "price": 12.0
+        },
+        {
+          "name": "Italian Aperitif",
+          "description": "Alkoholfreier Aperol Spritz",
+          "price": 9.0,
+          "tags": [
+            "alkoholfrei"
+          ]
+        },
+        {
+          "name": "Pink London",
+          "description": "Alkoholfreier Lillet Wild Berry",
+          "price": 9.0,
+          "tags": [
+            "alkoholfrei"
+          ]
+        },
+        {
+          "name": "London Classic",
+          "description": "Alkoholfreier Gin Tonic",
+          "price": 10.0,
+          "tags": [
+            "alkoholfrei"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cervezas",
+      "title": "Cervezas",
+      "menuSection": "CERVEZAS",
+      "items": [
+        {
+          "name": "Estrella Galicia",
+          "unit": "0,25 L",
+          "price": 3.5,
+          "variants": [
+            {
+              "label": "0,25 L",
+              "price": 3.5
+            },
+            {
+              "label": "0,4 L",
+              "price": 5.5
+            }
+          ]
+        },
+        {
+          "name": "Weizenbier",
+          "description": "Alkoholfrei | mit Alkohol",
+          "unit": "0,5 L",
+          "price": 5.5
+        },
+        {
+          "name": "Coronita",
+          "unit": "0,33 L",
+          "price": 5.5
+        },
+        {
+          "name": "Bitburger",
+          "description": "Alkoholfrei | mit Alkohol",
+          "price": 3.8
+        }
+      ]
+    },
+    {
+      "id": "refrescos",
+      "title": "Refrescos",
+      "menuSection": "REFRESCOS",
+      "items": [
+        {
+          "name": "Aqua",
+          "description": "Wasser",
+          "unit": "0,25 L",
+          "price": 3.5,
+          "variants": [
+            {
+              "label": "0,25 L",
+              "price": 3.5
+            },
+            {
+              "label": "0,75 L",
+              "price": 8.0
+            }
+          ]
+        },
+        {
+          "name": "Cola / Cola Zero / Fanta / Sprite / Mezzo Mix",
+          "unit": "0,2 L",
+          "price": 3.0
+        },
+        {
+          "name": "Tonic Water / Ginger Ale",
+          "unit": "0,2 L",
+          "price": 3.8
+        },
+        {
+          "name": "Apfelschorle / Johannisbeerschorle / Rhabarberschorle",
+          "unit": "0,33 L",
+          "price": 4.5
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "Café, Espresso y Más",
+      "menuSection": "CAFE ESPRESSO Y MAS",
+      "items": [
+        {
+          "name": "Café Crema",
+          "description": "Aromatische Tasse Kaffee",
+          "price": 3.0
+        },
+        {
+          "name": "Espresso",
+          "description": "Der kleine Wachmacher",
+          "price": 2.8
+        },
+        {
+          "name": "Cortado",
+          "description": "Espresso | Schuss Milchschaum",
+          "price": 3.5
+        },
+        {
+          "name": "Cappuccino",
+          "description": "Espresso | Milch | Milchschaum",
+          "price": 4.2
+        },
+        {
+          "name": "Café Barraquito",
+          "description": "Kondensmilch | Espresso | Likör 43 | Zimt",
+          "price": 5.5,
+          "signature": true
+        },
+        {
+          "name": "Café Bombón",
+          "description": "Kondensmilch | Espresso",
+          "price": 3.8
+        },
+        {
+          "name": "Carajillo",
+          "description": "Osborne Veterano | Espresso | Zitronenzeste",
+          "price": 5.5,
+          "signature": true
+        },
+        {
+          "name": "Tee",
+          "description": "Verschiedene Teesorten",
+          "price": 4.0
+        }
+      ]
+    }
+  ]
+}

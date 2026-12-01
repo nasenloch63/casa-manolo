@@ -1,0 +1,228 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = 'Casa Manolo Segundo · Kassel | Tapas, Paella & 50 Spanische Weine',
+  description = 'Authentische spanische Küche im Herzen von Kassel – Hinter der Komödie 13–15. Warme & kalte Tapas, Meeresfrüchte, Paella auf Vorbestellung & 50 erlesene Weine. Täglich 17–23 Uhr geöffnet. Jetzt online Tisch reservieren.',
+  canonicalPath = '/',
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://casa-manolo.vercel.app';
+const canonicalUrl = `${siteUrl}${canonicalPath}`;
+const ogImageUrl = `${siteUrl}/images/og-casa-manolo.jpg`;
+
+const restaurantSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': `${siteUrl}/#restaurant`,
+  name: 'Casa Manolo Segundo',
+  alternateName: 'Casa Manolo Kassel',
+  description,
+  url: siteUrl,
+  telephone: '+4956128710531',
+  priceRange: '€€-€€€',
+  servesCuisine: ['Spanisch', 'Tapas', 'Paella', 'Meeresfrüchte', 'Mediterrane Küche'],
+  acceptsReservations: 'True',
+  hasMenu: `${siteUrl}/#speisekarte`,
+  image: [
+    `${siteUrl}/images/exterior-evening.webp`,
+    `${siteUrl}/images/sharing-table.webp`,
+    `${siteUrl}/images/ostras-tapas.webp`,
+    `${siteUrl}/images/burrata-lover.webp`,
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Hinter der Komödie 13-15',
+    addressLocality: 'Kassel',
+    postalCode: '34117',
+    addressRegion: 'Hessen',
+    addressCountry: 'DE',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 51.3148,
+    longitude: 9.4862,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '17:00',
+      closes: '23:00',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.6',
+    bestRating: '5',
+    ratingCount: '1511',
+  },
+  sameAs: [
+    'https://www.instagram.com/casa_manolo_segundo_kassel/',
+    'https://www.opentable.de/r/casa-manolo-segundo-kassel',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#161316" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Casa Manolo Segundo · Kassel" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(restaurantSchema)} />
+
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      import Lenis from 'lenis';
+      import gsap from 'gsap';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion) {
+        const lenis = new Lenis({
+          duration: 1.05,
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+        });
+
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Smooth anchor scrolling with header offset
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              lenis.scrollTo(targetEl as HTMLElement, { offset: -78 });
+            }
+          });
+        });
+
+        // Subtle Hero image parallax
+        const heroMedia = document.querySelector<HTMLElement>('[data-hero-parallax]');
+        if (heroMedia) {
+          window.addEventListener(
+            'scroll',
+            () => {
+              const scrolled = Math.min(window.scrollY, 800);
+              gsap.set(heroMedia, { y: scrolled * 0.18 });
+            },
+            { passive: true }
+          );
+        }
+      }
+
+      // Progressive Reveal Observer
+      const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const delay = Number(el.dataset.revealDelay || 0);
+                if (delay > 0) {
+                  setTimeout(() => el.classList.add('is-visible'), delay);
+                } else {
+                  el.classList.add('is-visible');
+                }
+                observer.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Live Opening Hours Status (Europe/Berlin: Daily 17:00 - 23:00)
+      function updateOpenStatus() {
+        try {
+          const nowBerlin = new Date(
+            new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' })
+          );
+          const hour = nowBerlin.getHours();
+          const minute = nowBerlin.getMinutes();
+          const totalMin = hour * 60 + minute;
+          const openMin = 17 * 60; // 17:00
+          const closeMin = 23 * 60; // 23:00
+
+          const isOpen = totalMin >= openMin && totalMin < closeMin;
+          const statusLabel = isOpen
+            ? 'Jetzt geöffnet · Küche & Weinbar bis 23:00 Uhr'
+            : totalMin < openMin
+              ? 'Heute ab 17:00 Uhr geöffnet · Tisch reservieren'
+              : 'Morgen wieder ab 17:00 Uhr geöffnet';
+
+          document.querySelectorAll<HTMLElement>('[data-live-status-text]').forEach((el) => {
+            el.textContent = statusLabel;
+          });
+          document.querySelectorAll<HTMLElement>('[data-live-status-dot]').forEach((dot) => {
+            dot.dataset.open = isOpen ? 'true' : 'false';
+          });
+        } catch {
+          // Keep static fallback text
+        }
+      }
+      updateOpenStatus();
+    </script>
+  </body>
+</html>

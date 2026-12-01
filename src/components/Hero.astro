@@ -1,0 +1,389 @@
+---
+---
+
+<section id="top" class="hero">
+  <div class="hero__backdrop" aria-hidden="true">
+    <img
+      src="/images/exterior-evening.webp"
+      alt=""
+      width="1920"
+      height="1152"
+      fetchpriority="high"
+      decoding="async"
+      class="hero__img"
+      data-hero-parallax
+    />
+    <div class="hero__scrim"></div>
+  </div>
+
+  <div class="container hero__content">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow">Hinter der Komödie 13–15 · Kassel-Mitte</p>
+
+      <h1 class="heading-xl hero__title">
+        Abende, die nach Spanien schmecken.
+      </h1>
+
+      <p class="lead hero__subtitle">
+        Handgemachte Tapas zum Teilen, fangfrische Meeresfrüchte auf heißer Platte,
+        traditionelle Paella auf Vorbestellung und 50 ausgewählte spanische Weine –
+        in entspannter Atmosphäre hinter dem Kasseler Theaterviertel.
+      </p>
+
+      <div class="hero__secondary-links">
+        <a href="#speisekarte" id="hero-menu-btn" class="btn btn--outline-ivory">
+          Speisekarte entdecken
+        </a>
+        <span class="hero__hours-note" data-live-status-text>
+          Täglich geöffnet · 17:00 – 23:00 Uhr
+        </span>
+      </div>
+    </div>
+
+    <!-- Integrated Quick-Reserve Bar -->
+    <form id="hero-quick-reserve-form" class="booking-bar" aria-label="Schnellreservierung">
+      <div class="booking-bar__fields">
+        <div class="booking-bar__field">
+          <label for="hero-guests">Gäste</label>
+          <select id="hero-guests" name="guests">
+            <option value="2" selected>2 Personen</option>
+            <option value="3">3 Personen</option>
+            <option value="4">4 Personen</option>
+            <option value="5">5 Personen</option>
+            <option value="6">6 Personen</option>
+            <option value="8">7+ Personen (Gruppe)</option>
+          </select>
+        </div>
+
+        <div class="booking-bar__field">
+          <label for="hero-date">Datum</label>
+          <input type="date" id="hero-date" name="date" required />
+        </div>
+
+        <div class="booking-bar__field">
+          <label for="hero-time">Uhrzeit</label>
+          <select id="hero-time" name="time">
+            <option value="17:00">17:00 Uhr</option>
+            <option value="17:30">17:30 Uhr</option>
+            <option value="18:00">18:00 Uhr</option>
+            <option value="18:30">18:30 Uhr</option>
+            <option value="19:00" selected>19:00 Uhr</option>
+            <option value="19:30">19:30 Uhr</option>
+            <option value="20:00">20:00 Uhr</option>
+            <option value="20:30">20:30 Uhr</option>
+            <option value="21:00">21:00 Uhr</option>
+            <option value="21:30">21:30 Uhr</option>
+          </select>
+        </div>
+
+        <div class="booking-bar__field booking-bar__field--paella">
+          <span class="booking-bar__field-label">Wunsch-Option</span>
+          <label class="paella-toggle" for="hero-paella-check">
+            <input type="checkbox" id="hero-paella-check" name="paella" />
+            <span class="paella-toggle__box" aria-hidden="true"></span>
+            <span>Paella vorbestellen</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" id="hero-reserve-submit" class="btn btn--primary booking-bar__submit">
+        Tisch reservieren
+      </button>
+    </form>
+
+    <!-- Trust & Credentials Strip -->
+    <div class="hero__proof" aria-label="Gästebewertungen und Eckdaten">
+      <div class="hero__proof-item">
+        <strong class="tabular-nums">4,8 ★</strong>
+        <span>OpenTable · 351 Bewertungen</span>
+      </div>
+      <span class="hero__proof-sep" aria-hidden="true"></span>
+      <div class="hero__proof-item">
+        <strong class="tabular-nums">4,5 ★</strong>
+        <span>Google · 1.160 Rezensionen</span>
+      </div>
+      <span class="hero__proof-sep" aria-hidden="true"></span>
+      <div class="hero__proof-item">
+        <strong class="tabular-nums">50 Weine</strong>
+        <span>Kuratierte spanische Weinkarte</span>
+      </div>
+      <span class="hero__proof-sep" aria-hidden="true"></span>
+      <div class="hero__proof-item">
+        <strong>Mo – So · 17–23 Uhr</strong>
+        <span>Kein Ruhetag · Vor-Ort-Genuss</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: clamp(7.5rem, 13vw, 10.5rem);
+    padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
+    overflow: hidden;
+  }
+
+  .hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    object-position: center 42%;
+    filter: saturate(1.04) contrast(1.03);
+    will-change: transform;
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 72% 38%, rgba(22, 19, 22, 0.22) 0%, rgba(22, 19, 22, 0.76) 72%),
+      linear-gradient(180deg, rgba(16, 13, 16, 0.72) 0%, rgba(16, 13, 16, 0.42) 38%, rgba(22, 19, 22, 0.94) 86%, var(--bg-obsidian) 100%);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 3.6vw, 3rem);
+  }
+
+  .hero__copy {
+    max-width: 780px;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 1.1rem;
+  }
+
+  .hero__title {
+    color: var(--text-ivory);
+    margin-bottom: 1.25rem;
+    text-wrap: balance;
+  }
+
+  .hero__subtitle {
+    color: hsla(37, 30%, 92%, 0.86);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero__secondary-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .hero__hours-note {
+    font-size: 0.85rem;
+    color: var(--accent-brass-light);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Quick-Reserve Bar */
+  .booking-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    background-color: hsla(290, 8%, 11%, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid hsla(38, 48%, 55%, 0.24);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .booking-bar__fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .booking-bar__field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding-inline: 0.75rem;
+    border-right: 1px solid var(--border-dark);
+  }
+
+  .booking-bar__field:last-child {
+    border-right: none;
+  }
+
+  .booking-bar__field label,
+  .booking-bar__field-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-ivory-subtle);
+  }
+
+  .booking-bar__field select,
+  .booking-bar__field input[type='date'] {
+    background: transparent;
+    border: none;
+    color: var(--text-ivory);
+    font-size: 0.94rem;
+    font-weight: 500;
+    padding-block: 0.2rem;
+    cursor: pointer;
+    color-scheme: dark;
+    width: 100%;
+  }
+
+  .booking-bar__field select option {
+    background-color: var(--bg-obsidian-elevated);
+    color: var(--text-ivory);
+  }
+
+  .paella-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--text-ivory) !important;
+    padding-block: 0.2rem;
+  }
+
+  .paella-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .paella-toggle__box {
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+    border: 1.5px solid hsla(38, 48%, 55%, 0.55);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .paella-toggle input:checked + .paella-toggle__box {
+    background-color: var(--accent-crimson);
+    border-color: var(--accent-crimson);
+  }
+
+  .paella-toggle input:checked + .paella-toggle__box::after {
+    content: '';
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+
+  .booking-bar__submit {
+    padding-inline: 2rem;
+    min-height: 54px;
+  }
+
+  /* Proof Strip */
+  .hero__proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .hero__proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .hero__proof-item strong {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--text-ivory);
+  }
+
+  .hero__proof-item span {
+    font-size: 0.78rem;
+    color: var(--text-ivory-muted);
+  }
+
+  .hero__proof-sep {
+    width: 1px;
+    height: 30px;
+    background-color: var(--border-dark);
+  }
+
+  @media (max-width: 980px) {
+    .booking-bar {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-bar__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-bar__field:nth-child(2) {
+      border-right: none;
+    }
+
+    .booking-bar__field:nth-child(1),
+    .booking-bar__field:nth-child(2) {
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero__proof-sep {
+      display: none;
+    }
+
+    .hero__proof {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .booking-bar__fields {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-bar__field {
+      border-right: none !important;
+      border-bottom: 1px solid var(--border-dark);
+      padding-inline: 0.25rem;
+      padding-bottom: 0.6rem;
+    }
+
+    .booking-bar__field:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+</style>

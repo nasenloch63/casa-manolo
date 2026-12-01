@@ -1,0 +1,342 @@
+/* ==========================================================================
+   CASA MANOLO SEGUNDO · KASSEL
+   Design System: "Iberian Candlelight & Warm Timber"
+   Pure Vanilla CSS · Curated HSL Tokens · Editorial Typography
+   ========================================================================== */
+
+:root {
+  /* Dark Nocturne Surfaces (Evening Facade & Oak/Timber Dining Room) */
+  --bg-obsidian: hsl(300, 8%, 7.5%);
+  --bg-obsidian-elevated: hsl(288, 8%, 11.5%);
+  --bg-obsidian-surface: hsl(285, 6%, 15%);
+  --bg-obsidian-glass: hsla(290, 8%, 9%, 0.84);
+
+  /* Light Carta Surfaces (Spanish Cotton Menu Paper) */
+  --bg-carta: hsl(37, 36%, 94%);
+  --bg-carta-elevated: hsl(37, 30%, 89.5%);
+  --bg-carta-card: hsl(38, 45%, 97%);
+
+  /* Brand & Material Accents */
+  --accent-crimson: hsl(358, 78%, 50%);
+  --accent-crimson-hover: hsl(358, 80%, 43%);
+  --accent-crimson-soft: hsla(358, 78%, 50%, 0.12);
+  --accent-brass: hsl(38, 48%, 55%);
+  --accent-brass-light: hsl(39, 58%, 68%);
+  --accent-brass-soft: hsla(38, 48%, 55%, 0.14);
+  --accent-olive: hsl(88, 24%, 40%);
+
+  /* Typography Colors */
+  --text-ivory: hsl(37, 33%, 94%);
+  --text-ivory-muted: hsl(33, 13%, 73%);
+  --text-ivory-subtle: hsl(30, 8%, 55%);
+  --text-ink: hsl(288, 9%, 12%);
+  --text-ink-muted: hsl(28, 9%, 35%);
+  --text-ink-subtle: hsl(28, 7%, 48%);
+
+  /* Hairlines & Tactile Borders */
+  --border-dark: hsla(37, 30%, 90%, 0.1);
+  --border-dark-strong: hsla(38, 48%, 55%, 0.28);
+  --border-light: hsla(28, 18%, 20%, 0.11);
+  --border-light-strong: hsla(28, 22%, 20%, 0.22);
+
+  /* Typography Stacks */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Spacing & Layout */
+  --container-max: 1260px;
+  --container-narrow: 980px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(4.5rem, 9vw, 8rem);
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 18px 48px -12px rgba(10, 8, 10, 0.42);
+  --shadow-carta: 0 14px 36px -12px rgba(32, 24, 16, 0.09);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle tactile paper/film grain across surfaces (non-blocking) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent-crimson);
+  color: #fff;
+}
+
+/* Layout Primitives */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section--obsidian {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+}
+
+.section--elevated {
+  background-color: var(--bg-obsidian-elevated);
+  color: var(--text-ivory);
+}
+
+.section--carta {
+  background-color: var(--bg-carta);
+  color: var(--text-ink);
+}
+
+/* Editorial Typography */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.section--carta .eyebrow {
+  color: hsl(358, 72%, 42%);
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.75;
+}
+
+.heading-xl {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: clamp(2.45rem, 5.4vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'SOFT' 50, 'WONK' 1;
+}
+
+.heading-lg {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  font-variation-settings: 'SOFT' 50, 'WONK' 1;
+}
+
+.heading-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+  line-height: 1.7;
+  color: var(--text-ivory-muted);
+  max-width: 62ch;
+}
+
+.section--carta .lead {
+  color: var(--text-ink-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.65rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.28s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--accent-crimson);
+  color: #fff;
+  box-shadow: 0 8px 24px -6px hsla(358, 78%, 45%, 0.45);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-crimson-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px hsla(358, 78%, 45%, 0.6);
+}
+
+.btn--outline-ivory {
+  border: 1px solid hsla(37, 33%, 94%, 0.28);
+  color: var(--text-ivory);
+  background-color: hsla(300, 8%, 8%, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.btn--outline-ivory:hover {
+  border-color: var(--text-ivory);
+  background-color: hsla(37, 33%, 94%, 0.08);
+  transform: translateY(-2px);
+}
+
+.btn--outline-ink {
+  border: 1px solid var(--border-light-strong);
+  color: var(--text-ink);
+  background-color: transparent;
+}
+
+.btn--outline-ink:hover {
+  background-color: var(--text-ink);
+  color: var(--bg-carta);
+  transform: translateY(-2px);
+}
+
+/* Reveal Animations (progressive enhancement, visible if JS disabled) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn {
+    transition: none !important;
+  }
+}
+
+/* Mobile bottom spacing for thumb-zone bar */
+@media (max-width: 820px) {
+  body {
+    padding-bottom: 4.5rem;
+  }
+}

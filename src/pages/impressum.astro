@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import ReservationModal from '../components/ReservationModal.astro';
+import LocationFooter from '../components/LocationFooter.astro';
+---
+
+<BaseLayout
+  title="Impressum | Casa Manolo Segundo · Kassel"
+  description="Impressum und Anbieterkennzeichnung des spanischen Spezialitäten-Restaurants Casa Manolo Segundo in Kassel."
+  canonicalPath="/impressum"
+>
+  <Header />
+  <main class="section section--obsidian legal-page">
+    <div class="container container--narrow legal-page__inner">
+      <a href="/" id="impressum-back-link" class="legal-page__back">← Zurück zur Startseite</a>
+      <p class="eyebrow">Rechtliche Angaben</p>
+      <h1 class="heading-lg legal-page__title">Impressum</h1>
+
+      <div class="legal-card">
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <p>
+          <strong>Casa Manolo Segundo</strong><br />
+          Spanisches Spezialitäten-Restaurant<br />
+          Inhaberin: Silvia Vidal Rubio<br />
+          Hinter der Komödie 13–15<br />
+          34117 Kassel
+        </p>
+
+        <h2>Kontakt</h2>
+        <p>
+          Telefon: <a href="tel:+4956128710531">0561 / 28710531</a><br />
+          Instagram: <a href="https://www.instagram.com/casa_manolo_segundo_kassel/" target="_blank" rel="noopener noreferrer">@casa_manolo_segundo_kassel</a>
+        </p>
+
+        <h2>Umsatzsteuer-Identifikationsnummer</h2>
+        <p>
+          Gemäß § 27 a Umsatzsteuergesetz: <em>[wird vor Live-Schaltung auf der Hauptdomain ergänzt]</em>
+        </p>
+
+        <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
+        <p>
+          Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+          Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+      </div>
+    </div>
+  </main>
+  <ReservationModal />
+  <LocationFooter />
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-top: 8.5rem;
+  }
+
+  .legal-page__back {
+    display: inline-block;
+    font-size: 0.86rem;
+    color: var(--accent-brass-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .legal-page__title {
+    margin-top: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .legal-card {
+    background-color: var(--bg-obsidian-elevated);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .legal-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--text-ivory);
+    margin-top: 0.5rem;
+  }
+
+  .legal-card p {
+    color: var(--text-ivory-muted);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .legal-card a {
+    color: var(--accent-brass-light);
+  }
+</style>
