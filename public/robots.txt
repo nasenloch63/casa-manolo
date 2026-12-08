@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://casa-manolo.vercel.app/sitemap-index.xml
+Sitemap: https://casa-manolo.naser-solutions.de/sitemap-index.xml
